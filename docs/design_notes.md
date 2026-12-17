@@ -71,3 +71,26 @@ so all registers leave reset on the same clock edge.
 
 ### Measured in simulation
 Latency through `fir_avalon` is 5 cycles: 4 in the core and 1 in the buffer.
+
+## Milestone 4: registers and coefficient swapping
+
+### Why the core changed from transposed to direct form
+In transposed form the adder chain holds partial sums made with earlier
+coefficients, so changing coefficients would mix old and new values in one
+output. In direct form all products of an output are made on one clock edge, so
+each output uses exactly one set. The adders form a pipelined tree. The cost is
+latency: 8 cycles in the core, 9 through `fir_avalon`.
+
+### What "atomic" means here
+Coefficient writes go to a shadow copy. Writing `swap_coef` copies all of it to
+the active copy on one clock edge. Every sample accepted up to and including the
+cycle of that write uses the old set; every later sample uses the new set.
+If a sample is waiting for the multipliers while the pipeline is stalled, the
+copy waits for it.
+
+Do not write new coefficients until STATUS bit 0 has changed, which shows the
+swap has happened. The bit flips on every swap.
+
+### Registers
+CTRL.enable is 0 after reset, so no samples are accepted until software sets it.
+Disabling stops new samples; samples already inside still come out.

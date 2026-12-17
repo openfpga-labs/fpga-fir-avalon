@@ -1,0 +1,156 @@
+﻿** Warning: (vlib-34) Library already exists at "top".
+Errors: 0, Warnings: 1
+** Note: (vlog-220) 'E:/Quartus/questa_fse/win64/../modelsim.ini' is used as the ini file.
+** Warning: E:\fpga-fir-avalon\rtl\fir_core.sv(22): (vlog-13314) Defaulting port 'coef' kind to 'var' rather than 'wire' due to default compile option setting of -svinputport=relaxed.
+Reading pref.tcl
+
+# 2025.2
+
+# ** Note: (vsim-220) 'E:/Quartus/questa_fse/win64/../modelsim.ini' is used as the ini file.
+# vsim -quiet -c -onfinish exit -pli "E:/fpga-fir-avalon/.venv/Lib/site-packages/cocotb/libs/cocotbvpi_modelsim.dll" top.fir_core -do "run -all; quit" 
+# Start time: 15:09:18 on Dec 17,2026
+# ** Note: (vsim-3813) Design is being optimized due to module recompilation...
+# ** Warning: (vsim-3865) Due to PLI being present, global +acc is being enabled automatically. This will cause your simulation to run very slowly. Please use vsim -no_autoacc to disable this feature. This feature is now deprecated and will be removed from future releases.
+# ** Warning: (vopt-10908) Some optimizations are turned off because the +acc switch is in effect.
+# ** Note: (vopt-220) 'E:/Quartus/questa_fse/win64/../modelsim.ini' is used as the ini file.
+# ** Warning: E:\fpga-fir-avalon\rtl\fir_core.sv(22): (vopt-13314) Defaulting port 'coef' kind to 'var' rather than 'wire' due to default compile option setting of -svinputport=relaxed.
+# ** Note: (vsim-12126) Error and warning message counts have been restored: Errors=0, Warnings=3.
+#      -.--ns INFO     gpi                                ..\gpi\GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '<python>\python312.dll'
+#      -.--ns INFO     gpi                                ..\gpi\GpiCommon.cpp:234  in gpi_load_users                  Running entry func 'initialize' from loaded library 'E:\fpga-fir-avalon\.venv\Lib\site-packages\cocotb\simulator.cp312-win_amd64.pyd'
+#      -.--ns INFO     pygpi                              ..ib\pygpi\embed.cpp:115  in initialize                      Using Python 3.12.10 interpreter at E:\fpga-fir-avalon\.venv\Scripts\python.exe
+#      -.--ns INFO     gpi                                ..\gpi\GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+#      -.--ns INFO     gpi                                ..\gpi\GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: FLI support registered
+# run -all
+#      0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1797500360
+# 
+#      0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from E:\fpga-fir-avalon\.venv\Lib\site-packages\cocotb
+# 
+#      0.00ns INFO     cocotb.initialize                  Running on ModelSim for Questa Altera Starter FPGA Edition-64 version 2025.1 2025.05
+# 
+#      0.00ns INFO     cocotb.regression                  Running tests
+# 
+#      0.00ns INFO     cocotb.regression                  running test_fir_core.impulse_response (1/4)
+# 
+#    555.00ns INFO     cocotb.regression                  test_fir_core.impulse_response passed
+# 
+#    555.00ns INFO     cocotb.regression                  running test_fir_core.step_response (2/4)
+# 
+#   1380.00ns INFO     cocotb.regression                  test_fir_core.step_response passed
+# 
+#   1380.00ns INFO     cocotb.regression                  running test_fir_core.latency_matches (3/4)
+# 
+#   1495.00ns INFO     cocotb.fir_core                    measured latency: 8 cycles
+# 
+#   1495.00ns INFO     cocotb.regression                  test_fir_core.latency_matches passed
+# 
+#   1495.00ns INFO     cocotb.regression                  running test_fir_core.random_with_gaps_stalls_and_saturation (4/4)
+# 
+#  42480.00ns INFO     cocotb.fir_core                    saturated outputs: 1267 of 2000
+# 
+#  42480.00ns INFO     cocotb.regression                  test_fir_core.random_with_gaps_stalls_and_saturation passed
+# 
+#  42480.00ns INFO     cocotb.regression                  **************************************************************************************************************
+# 
+#                                                         ** TEST                                                  STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+# 
+#                                                         **************************************************************************************************************
+# 
+#                                                         ** test_fir_core.impulse_response                         PASS         555.00           0.12       4440.00  **
+# 
+#                                                         ** test_fir_core.step_response                            PASS         825.00           0.00           inf  **
+# 
+#                                                         ** test_fir_core.latency_matches                          PASS         115.00           0.00           inf  **
+# 
+#                                                         ** test_fir_core.random_with_gaps_stalls_and_saturation   PASS       40985.00           1.73      23636.10  **
+# 
+#                                                         **************************************************************************************************************
+# 
+#                                                         ** TESTS=4 PASS=4 FAIL=0 SKIP=0                                      42480.00           2.17      19567.02  **
+# 
+#                                                         **************************************************************************************************************
+# 
+# ** Note: $finish
+#    Time: 42480003 ps  Iteration: 2  Instance: /fir_core File: E:/fpga-fir-avalon/rtl/fir_core.sv
+# End time: 15:09:22 on Dec 17,2026, Elapsed time: 0:00:04
+# Errors: 0, Warnings: 3
+** Warning: (vlib-34) Library already exists at "top".
+Errors: 0, Warnings: 1
+** Note: (vlog-220) 'E:/Quartus/questa_fse/win64/../modelsim.ini' is used as the ini file.
+** Note: (vlog-220) 'E:/Quartus/questa_fse/win64/../modelsim.ini' is used as the ini file.
+** Note: (vlog-220) 'E:/Quartus/questa_fse/win64/../modelsim.ini' is used as the ini file.
+** Note: (vlog-220) 'E:/Quartus/questa_fse/win64/../modelsim.ini' is used as the ini file.
+** Warning: E:\fpga-fir-avalon\rtl\fir_core.sv(22): (vlog-13314) Defaulting port 'coef' kind to 'var' rather than 'wire' due to default compile option setting of -svinputport=relaxed.
+** Note: (vlog-220) 'E:/Quartus/questa_fse/win64/../modelsim.ini' is used as the ini file.
+Reading pref.tcl
+
+# 2025.2
+
+# ** Note: (vsim-220) 'E:/Quartus/questa_fse/win64/../modelsim.ini' is used as the ini file.
+# vsim -quiet -c -onfinish exit -pli "E:/fpga-fir-avalon/.venv/Lib/site-packages/cocotb/libs/cocotbvpi_modelsim.dll" top.fir_avalon -do "run -all; quit" 
+# Start time: 15:09:24 on Dec 17,2026
+# ** Note: (vsim-3813) Design is being optimized due to module recompilation...
+# ** Warning: (vsim-3865) Due to PLI being present, global +acc is being enabled automatically. This will cause your simulation to run very slowly. Please use vsim -no_autoacc to disable this feature. This feature is now deprecated and will be removed from future releases.
+# ** Warning: (vopt-10908) Some optimizations are turned off because the +acc switch is in effect.
+# ** Note: (vopt-220) 'E:/Quartus/questa_fse/win64/../modelsim.ini' is used as the ini file.
+# ** Warning: E:\fpga-fir-avalon\rtl\fir_core.sv(22): (vopt-13314) Defaulting port 'coef' kind to 'var' rather than 'wire' due to default compile option setting of -svinputport=relaxed.
+# ** Note: (vsim-12126) Error and warning message counts have been restored: Errors=0, Warnings=3.
+#      -.--ns INFO     gpi                                ..\gpi\GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '<python>\python312.dll'
+#      -.--ns INFO     gpi                                ..\gpi\GpiCommon.cpp:234  in gpi_load_users                  Running entry func 'initialize' from loaded library 'E:\fpga-fir-avalon\.venv\Lib\site-packages\cocotb\simulator.cp312-win_amd64.pyd'
+#      -.--ns INFO     pygpi                              ..ib\pygpi\embed.cpp:115  in initialize                      Using Python 3.12.10 interpreter at E:\fpga-fir-avalon\.venv\Scripts\python.exe
+#      -.--ns INFO     gpi                                ..\gpi\GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+#      -.--ns INFO     gpi                                ..\gpi\GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: FLI support registered
+# run -all
+#      0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1797500365
+# 
+#      0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from E:\fpga-fir-avalon\.venv\Lib\site-packages\cocotb
+# 
+#      0.00ns INFO     cocotb.initialize                  Running on ModelSim for Questa Altera Starter FPGA Edition-64 version 2025.1 2025.05
+# 
+#      0.00ns INFO     cocotb.regression                  Running tests
+# 
+#      0.00ns INFO     cocotb.regression                  running test_fir_avalon.random_backpressure_loses_nothing (1/4)
+# 
+#  58035.00ns INFO     cocotb.regression                  test_fir_avalon.random_backpressure_loses_nothing passed
+# 
+#  58035.00ns INFO     cocotb.regression                  running test_fir_avalon.one_sample_per_clock (2/4)
+# 
+#  64020.00ns INFO     cocotb.fir_avalon                  latency: 9 cycles
+# 
+#  64020.00ns INFO     cocotb.regression                  test_fir_avalon.one_sample_per_clock passed
+# 
+#  64020.00ns INFO     cocotb.regression                  running test_fir_avalon.swap_mid_stream_switches_at_one_sample (3/4)
+# 
+#                                                             Every sample accepted up to the swap write uses the old coefficients.
+# 
+# 120795.00ns INFO     cocotb.regression                  test_fir_avalon.swap_mid_stream_switches_at_one_sample passed
+# 
+# 120795.00ns INFO     cocotb.regression                  running test_fir_avalon.registers (4/4)
+# 
+# 131800.00ns INFO     cocotb.regression                  test_fir_avalon.registers passed
+# 
+# 131800.00ns INFO     cocotb.regression                  ****************************************************************************************************************
+# 
+#                                                         ** TEST                                                    STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+# 
+#                                                         ****************************************************************************************************************
+# 
+#                                                         ** test_fir_avalon.random_backpressure_loses_nothing        PASS       58035.00           3.14      18476.60  **
+# 
+#                                                         ** test_fir_avalon.one_sample_per_clock                     PASS        5985.00           0.31      19182.69  **
+# 
+#                                                         ** test_fir_avalon.swap_mid_stream_switches_at_one_sample   PASS       56775.00           5.00      11355.00  **
+# 
+#                                                         ** test_fir_avalon.registers                                PASS       11005.00           1.09      10059.41  **
+# 
+#                                                         ****************************************************************************************************************
+# 
+#                                                         ** TESTS=4 PASS=4 FAIL=0 SKIP=0                                       131800.00           9.69      13604.46  **
+# 
+#                                                         ****************************************************************************************************************
+# 
+# ** Note: $finish
+#    Time: 131800003 ps  Iteration: 2  Instance: /fir_avalon File: E:/fpga-fir-avalon/rtl/fir_avalon.sv
+# End time: 15:09:35 on Dec 17,2026, Elapsed time: 0:00:11
+# Errors: 0, Warnings: 3
+cocotb fir_core: 4 tests, 0 failed
+cocotb fir_avalon: 4 tests, 0 failed

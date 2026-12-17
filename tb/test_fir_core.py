@@ -7,7 +7,7 @@ from cocotb.triggers import FallingEdge
 
 from fir_model import FirModel
 
-LATENCY = 4  # clock edges from accepting a sample to seeing its output
+LATENCY = 8  # clock edges from accepting a sample to seeing its output
 FULL_NEG = -32768
 
 
@@ -92,7 +92,7 @@ async def step_response(dut):
 
 
 @cocotb.test()
-async def latency_is_four_cycles(dut):
+async def latency_matches(dut):
     n = len(dut.coef)
     await setup(dut, [1000] * n)
     dut.in_valid.value = 1

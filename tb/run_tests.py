@@ -12,7 +12,7 @@ sys.path.insert(0, str(root / "model"))  # the runner passes sys.path to the sim
 
 SUITES = {
     "fir_core": ["fir_core"],
-    "fir_avalon": ["reset_sync", "skid_buffer", "fir_core", "fir_avalon"],
+    "fir_avalon": ["reset_sync", "skid_buffer", "avmm_regs", "fir_core", "fir_avalon"],
 }
 
 runner = get_runner(os.getenv("SIM", "questa"))
