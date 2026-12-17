@@ -1,0 +1,13 @@
+.venv/
+FIR_Project_Brief.md
+__pycache__/
+sim_build/
+work/
+results.xml
+transcript
+*.wlf
+modelsim.ini
+quartus/db/
+quartus/incremental_db/
+quartus/output_files/
+
