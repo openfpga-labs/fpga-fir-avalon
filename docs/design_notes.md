@@ -49,3 +49,25 @@ the fitter report.
 ### Not done yet
 Coefficients are plain input ports. Avalon interfaces, registers and the two
 coefficient banks come later.
+
+## Milestone 3: Avalon-ST streaming
+
+### Handshake
+A sample moves on a clock edge where valid and ready are both high
+(readyLatency = 0). The sender keeps the data unchanged until then.
+
+### Back-pressure
+`fir_core` holds completely when its enable is low. `skid_buffer` sits on the
+output and provides that enable.
+
+A registered ready reaches the producer one cycle late, so one extra word can
+arrive after the output blocks. The skid register stores it. This keeps one
+sample per clock when the receiver is ready, with no combinational path from
+`aso_ready` to `asi_ready`.
+
+### Reset
+`reset_sync` asserts reset immediately and releases it through two flip-flops,
+so all registers leave reset on the same clock edge.
+
+### Measured in simulation
+Latency through `fir_avalon` is 5 cycles: 4 in the core and 1 in the buffer.

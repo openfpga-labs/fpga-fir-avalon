@@ -10,11 +10,19 @@ tb = Path(__file__).resolve().parent
 root = tb.parent
 sys.path.insert(0, str(root / "model"))  # the runner passes sys.path to the simulator
 
+SUITES = {
+    "fir_core": ["fir_core"],
+    "fir_avalon": ["reset_sync", "skid_buffer", "fir_core", "fir_avalon"],
+}
+
 runner = get_runner(os.getenv("SIM", "questa"))
-build_dir = tb / "sim_build"
-runner.build(sources=[root / "rtl" / "fir_core.sv"], hdl_toplevel="fir_core",
-             build_dir=build_dir, always=True)
-results = runner.test(hdl_toplevel="fir_core", test_module="test_fir_core", build_dir=build_dir)
-total, failed = get_results(results)
-print(f"cocotb: {total} tests, {failed} failed")
-sys.exit(1 if failed else 0)
+failed_total = 0
+for top, modules in SUITES.items():
+    build_dir = tb / "sim_build" / top
+    runner.build(sources=[root / "rtl" / f"{m}.sv" for m in modules], hdl_toplevel=top,
+                 build_dir=build_dir, always=True)
+    results = runner.test(hdl_toplevel=top, test_module=f"test_{top}", build_dir=build_dir)
+    total, failed = get_results(results)
+    print(f"cocotb {top}: {total} tests, {failed} failed")
+    failed_total += failed
+sys.exit(1 if failed_total else 0)
