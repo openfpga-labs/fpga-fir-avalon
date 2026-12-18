@@ -13,12 +13,7 @@ wrapping (a flag counts saturated samples). Coefficients can be replaced while
 streaming, atomically: every sample uses either the complete old set or the
 complete new set.
 
-```
- Avalon-ST sink --> [ fir_core: delay line -> 32 multipliers -> adder tree -> round/saturate ] --> skid buffer --> Avalon-ST source
-                              ^ coefficients (active bank)
- Avalon-MM csr --> [ avmm_regs: control, status, counters, shadow coefficients ]
- reset_n --> [ reset_sync ]
-```
+![Block diagram](docs/block_diagram.svg)
 
 ## Interfaces
 | Interface | Type | Notes |
