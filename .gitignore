@@ -12,3 +12,7 @@ quartus/incremental_db/
 quartus/output_files/
 
 quartus/output_files_avalon/
+
+quartus/output_files_top/
+quartus/fir_system/
+quartus/.qsys_edit/
