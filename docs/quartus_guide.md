@@ -1,7 +1,7 @@
 # Running the build in Quartus by hand
 
 ## 1. Open and compile, one stage at a time
-File > Open Project > `quartus/fir_core_trial.qpf`.
+File > Open Project > `quartus/fir_top.qpf`.
 
 In the Tasks pane, double-click each stage and read its report before the next.
 
@@ -27,12 +27,12 @@ Slack = time allowed - time taken. Negative slack means the path is too slow.
 ## 4. Settings worth finding
 - Assignments > Device: the chip, `5CSEMA5F31C6`.
 - Assignments > Assignment Editor: the virtual pins.
-- `constraints/fir.sdc`: the clock target.
+- `constraints/fir_top.sdc`: the clock target.
 
 ## 5. Experiment
-Change the clock period in `constraints/fir.sdc` from 5.000 to 6.000, compile,
+Change the clock period in `constraints/fir_top.sdc` from 5.000 to 6.000, compile,
 and compare the slack and Fmax. Put it back to 5.000 afterwards.
 
 ## 6. Save your results
-Copy `output_files/fir_core_trial.fit.summary` and
-`output_files/fir_core_trial.sta.summary` into `results/`.
+Copy `output_files_top/fir_top.fit.summary` and
+`output_files_top/fir_top.sta.summary` into `results/`.
