@@ -77,3 +77,6 @@ Timing history, including the clock pin fix and the move to an adder tree, is in
 - Fmax covers internal logic only: all ports except the clock are virtual pins.
 - Only the default size was built in Quartus; the sweep is simulation only.
 - The coefficient interface is not a streaming-load protocol; see the register map.
+
+## License
+Apache-2.0, copyright 2026 Sanyam Aggarwal. See `LICENSE`.
