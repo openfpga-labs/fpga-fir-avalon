@@ -16,23 +16,24 @@ uses the direct form (keep a history of samples, then sum). The RTL uses a
 different structure, so a shared mistake is less likely. The model is itself
 checked against `scipy.signal.lfilter`.
 
-### Transposed form (`rtl/fir_core.sv`)
-Direct form delays the input and then needs one long adder tree. Transposed form
-sends each sample to all multipliers at once and delays the partial sums:
+### Direct form with a pipelined adder tree (`rtl/fir_core.sv`)
+The first version used transposed form (partial sums delayed instead of samples).
+Milestone 4 explains why it was replaced. The current core:
 
-    z[k] = h[k]*x + z[k+1]        (z[k+1] is from the previous sample)
-    y    = z[0]
+- keeps the last N samples in a delay line,
+- multiplies every sample by its coefficient in one register stage,
+- adds the products in a tree of clog2(N) register stages (two values per adder),
+- rounds, shifts and saturates in a final stage.
 
-- Good: only one adder between two registers, at any number of taps.
-- Cost: the input drives every multiplier (high fan-out), and the delay
-  registers are full accumulator width instead of sample width.
+Trade-off: the input delay line is only sample width, and a tree adds only
+clog2(N) stages, but it needs all N coefficients at once (they are ports).
 
 ### Pipeline
-Input register, multiplier registers, adder chain, output register. Latency is
-4 clock cycles, and one sample can be accepted every cycle.
+Delay line, multiplier registers, clog2(N) adder levels, output stage. Latency is
+clog2(N_TAPS) + 3 cycles: 8 for the default 32 taps. One sample can be accepted
+every cycle.
 
-Each stage has a valid bit. The adder chain advances only for a real sample, so
-a gap in the input cannot corrupt the filter state.
+Each stage has a valid bit. A gap in the input cannot corrupt the filter state.
 
 ### Widths, rounding, saturation
 - Accumulator: DATA_W + COEF_W + clog2(N_TAPS) = 37 bits for the defaults. The
@@ -41,14 +42,15 @@ a gap in the input cannot corrupt the filter state.
 - Saturate: clamp to the 16-bit range instead of wrapping around, and flag it.
 
 ### Reset
-The adder chain, valid bits and outputs are reset. The multiplier input and
-output registers are not, because their values are only used when a valid bit is
-set. This should help Quartus pack them into the DSP blocks; to be confirmed in
-the fitter report.
+The delay line, valid bits and outputs are reset. The multiplier registers are
+not, because their values are only used when a valid bit is set. This lets
+Quartus pack them into the DSP blocks. The fitter report shows 16 DSP blocks for
+32 multipliers, because one Cyclone V DSP block holds two 18x18 multipliers.
 
-### Not done yet
-Coefficients are plain input ports. Avalon interfaces, registers and the two
-coefficient banks come later.
+### Parameter sweep
+`tb/run_sweep.py` runs the core tests for 8, 16, 32 and 64 taps and for
+different data and coefficient widths (see `results/sweep.log`). All are compared
+bit for bit with the model.
 
 ## Milestone 3: Avalon-ST streaming
 
@@ -70,7 +72,7 @@ sample per clock when the receiver is ready, with no combinational path from
 so all registers leave reset on the same clock edge.
 
 ### Measured in simulation
-Latency through `fir_avalon` is 5 cycles: 4 in the core and 1 in the buffer.
+Latency through `fir_avalon` is 9 cycles for 32 taps: 8 in the core and 1 in the buffer.
 
 ## Milestone 4: registers and coefficient swapping
 
@@ -94,3 +96,19 @@ swap has happened. The bit flips on every swap.
 ### Registers
 CTRL.enable is 0 after reset, so no samples are accepted until software sets it.
 Disabling stops new samples; samples already inside still come out.
+
+## Milestone 5: Platform Designer system and Quartus build
+
+`quartus/fir_avalon_hw.tcl` describes `fir_avalon` to Platform Designer: its
+clock, reset, one Avalon-MM slave (`csr`) and two Avalon-ST interfaces. The
+system `quartus/fir_system.qsys` contains a 200 MHz clock source and the filter,
+with `csr`, `sink` and `source` exported. `quartus/fir_top.sv` wraps the
+generated system so Quartus has a top level.
+
+Simplification: the clock source's reset output feeds the filter directly. A
+reset bridge would be the usual choice; `fir_avalon` already synchronises reset
+itself, so this is safe here.
+
+The compile was run by hand in the Quartus GUI. Results: `results/fir_top_system.*`
+and `docs/timing_log.md`. Every port except the clock is a virtual pin, so
+input/output timing is not part of the result.

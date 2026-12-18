@@ -1,0 +1,355 @@
+** Warning: (vlib-34) Library already exists at "top".
+Errors: 0, Warnings: 1
+** Note: (vlog-220) 'E:/Quartus/questa_fse/win64/../modelsim.ini' is used as the ini file.
+** Warning: E:\fpga-fir-avalon\rtl\fir_core.sv(22): (vlog-13314) Defaulting port 'coef' kind to 'var' rather than 'wire' due to default compile option setting of -svinputport=relaxed.
+Reading pref.tcl
+
+# 2025.2
+
+# ** Note: (vsim-220) 'E:/Quartus/questa_fse/win64/../modelsim.ini' is used as the ini file.
+# vsim -quiet -c -onfinish exit -pli "E:/fpga-fir-avalon/.venv/Lib/site-packages/cocotb/libs/cocotbvpi_modelsim.dll" top.fir_core -do "run -all; quit" -gDATA_W=16 -gN_TAPS=8 -gCOEF_W=16 
+# Start time: 11:52:20 on Dec 18,2026
+# ** Note: (vsim-8009) Loading existing optimized design _opt
+#      -.--ns INFO     gpi                                ..\gpi\GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '<python>\python312.dll'
+#      -.--ns INFO     gpi                                ..\gpi\GpiCommon.cpp:234  in gpi_load_users                  Running entry func 'initialize' from loaded library 'E:\fpga-fir-avalon\.venv\Lib\site-packages\cocotb\simulator.cp312-win_amd64.pyd'
+#      -.--ns INFO     pygpi                              ..ib\pygpi\embed.cpp:115  in initialize                      Using Python 3.12.10 interpreter at E:\fpga-fir-avalon\.venv\Scripts\python.exe
+#      -.--ns INFO     gpi                                ..\gpi\GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+#      -.--ns INFO     gpi                                ..\gpi\GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: FLI support registered
+# run -all
+#      0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1797574940
+# 
+#      0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from E:\fpga-fir-avalon\.venv\Lib\site-packages\cocotb
+# 
+#      0.00ns INFO     cocotb.initialize                  Running on ModelSim for Questa Altera Starter FPGA Edition-64 version 2025.1 2025.05
+# 
+#      0.00ns INFO     cocotb.regression                  Running tests
+# 
+#      0.00ns INFO     cocotb.regression                  running test_fir_core.impulse_response (1/4)
+# 
+#    275.00ns INFO     cocotb.regression                  test_fir_core.impulse_response passed
+# 
+#    275.00ns INFO     cocotb.regression                  running test_fir_core.step_response (2/4)
+# 
+#    580.00ns INFO     cocotb.regression                  test_fir_core.step_response passed
+# 
+#    580.00ns INFO     cocotb.regression                  running test_fir_core.latency_matches (3/4)
+# 
+#    675.00ns INFO     cocotb.fir_core                    measured latency: 6 cycles
+# 
+#    675.00ns INFO     cocotb.regression                  test_fir_core.latency_matches passed
+# 
+#    675.00ns INFO     cocotb.regression                  running test_fir_core.random_with_gaps_stalls_and_saturation (4/4)
+# 
+#  41590.00ns INFO     cocotb.fir_core                    saturated outputs: 595 of 2000
+# 
+#  41590.00ns INFO     cocotb.regression                  test_fir_core.random_with_gaps_stalls_and_saturation passed
+# 
+#  41590.00ns INFO     cocotb.regression                  **************************************************************************************************************
+# 
+#                                                         ** TEST                                                  STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+# 
+#                                                         **************************************************************************************************************
+# 
+#                                                         ** test_fir_core.impulse_response                         PASS         275.00           0.09       2925.53  **
+# 
+#                                                         ** test_fir_core.step_response                            PASS         305.00           0.00           inf  **
+# 
+#                                                         ** test_fir_core.latency_matches                          PASS          95.00           0.00           inf  **
+# 
+#                                                         ** test_fir_core.random_with_gaps_stalls_and_saturation   PASS       40915.00           1.58      25928.39  **
+# 
+#                                                         **************************************************************************************************************
+# 
+#                                                         ** TESTS=4 PASS=4 FAIL=0 SKIP=0                                      41590.00           1.83      22751.64  **
+# 
+#                                                         **************************************************************************************************************
+# 
+# ** Note: $finish
+#    Time: 41590003 ps  Iteration: 2  Instance: /fir_core File: E:/fpga-fir-avalon/rtl/fir_core.sv
+# End time: 11:52:22 on Dec 18,2026, Elapsed time: 0:00:02
+# Errors: 0, Warnings: 0
+** Warning: (vlib-34) Library already exists at "top".
+Errors: 0, Warnings: 1
+** Note: (vlog-220) 'E:/Quartus/questa_fse/win64/../modelsim.ini' is used as the ini file.
+** Warning: E:\fpga-fir-avalon\rtl\fir_core.sv(22): (vlog-13314) Defaulting port 'coef' kind to 'var' rather than 'wire' due to default compile option setting of -svinputport=relaxed.
+Reading pref.tcl
+
+# 2025.2
+
+# ** Note: (vsim-220) 'E:/Quartus/questa_fse/win64/../modelsim.ini' is used as the ini file.
+# vsim -quiet -c -onfinish exit -pli "E:/fpga-fir-avalon/.venv/Lib/site-packages/cocotb/libs/cocotbvpi_modelsim.dll" top.fir_core -do "run -all; quit" -gDATA_W=16 -gN_TAPS=32 -gCOEF_W=16 
+# Start time: 11:52:24 on Dec 18,2026
+# ** Note: (vsim-8009) Loading existing optimized design _opt
+#      -.--ns INFO     gpi                                ..\gpi\GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '<python>\python312.dll'
+#      -.--ns INFO     gpi                                ..\gpi\GpiCommon.cpp:234  in gpi_load_users                  Running entry func 'initialize' from loaded library 'E:\fpga-fir-avalon\.venv\Lib\site-packages\cocotb\simulator.cp312-win_amd64.pyd'
+#      -.--ns INFO     pygpi                              ..ib\pygpi\embed.cpp:115  in initialize                      Using Python 3.12.10 interpreter at E:\fpga-fir-avalon\.venv\Scripts\python.exe
+#      -.--ns INFO     gpi                                ..\gpi\GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+#      -.--ns INFO     gpi                                ..\gpi\GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: FLI support registered
+# run -all
+#      0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1797574944
+# 
+#      0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from E:\fpga-fir-avalon\.venv\Lib\site-packages\cocotb
+# 
+#      0.00ns INFO     cocotb.initialize                  Running on ModelSim for Questa Altera Starter FPGA Edition-64 version 2025.1 2025.05
+# 
+#      0.00ns INFO     cocotb.regression                  Running tests
+# 
+#      0.00ns INFO     cocotb.regression                  running test_fir_core.impulse_response (1/4)
+# 
+#    555.00ns INFO     cocotb.regression                  test_fir_core.impulse_response passed
+# 
+#    555.00ns INFO     cocotb.regression                  running test_fir_core.step_response (2/4)
+# 
+#   1380.00ns INFO     cocotb.regression                  test_fir_core.step_response passed
+# 
+#   1380.00ns INFO     cocotb.regression                  running test_fir_core.latency_matches (3/4)
+# 
+#   1495.00ns INFO     cocotb.fir_core                    measured latency: 8 cycles
+# 
+#   1495.00ns INFO     cocotb.regression                  test_fir_core.latency_matches passed
+# 
+#   1495.00ns INFO     cocotb.regression                  running test_fir_core.random_with_gaps_stalls_and_saturation (4/4)
+# 
+#  42480.00ns INFO     cocotb.fir_core                    saturated outputs: 1267 of 2000
+# 
+#  42480.00ns INFO     cocotb.regression                  test_fir_core.random_with_gaps_stalls_and_saturation passed
+# 
+#  42480.00ns INFO     cocotb.regression                  **************************************************************************************************************
+# 
+#                                                         ** TEST                                                  STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+# 
+#                                                         **************************************************************************************************************
+# 
+#                                                         ** test_fir_core.impulse_response                         PASS         555.00           0.14       3936.17  **
+# 
+#                                                         ** test_fir_core.step_response                            PASS         825.00           0.02      51562.50  **
+# 
+#                                                         ** test_fir_core.latency_matches                          PASS         115.00           0.00           inf  **
+# 
+#                                                         ** test_fir_core.random_with_gaps_stalls_and_saturation   PASS       40985.00           1.72      23842.35  **
+# 
+#                                                         **************************************************************************************************************
+# 
+#                                                         ** TESTS=4 PASS=4 FAIL=0 SKIP=0                                      42480.00           2.02      21071.43  **
+# 
+#                                                         **************************************************************************************************************
+# 
+# ** Note: $finish
+#    Time: 42480003 ps  Iteration: 2  Instance: /fir_core File: E:/fpga-fir-avalon/rtl/fir_core.sv
+# End time: 11:52:26 on Dec 18,2026, Elapsed time: 0:00:02
+# Errors: 0, Warnings: 0
+** Warning: (vlib-34) Library already exists at "top".
+Errors: 0, Warnings: 1
+** Note: (vlog-220) 'E:/Quartus/questa_fse/win64/../modelsim.ini' is used as the ini file.
+** Warning: E:\fpga-fir-avalon\rtl\fir_core.sv(22): (vlog-13314) Defaulting port 'coef' kind to 'var' rather than 'wire' due to default compile option setting of -svinputport=relaxed.
+Reading pref.tcl
+
+# 2025.2
+
+# ** Note: (vsim-220) 'E:/Quartus/questa_fse/win64/../modelsim.ini' is used as the ini file.
+# vsim -quiet -c -onfinish exit -pli "E:/fpga-fir-avalon/.venv/Lib/site-packages/cocotb/libs/cocotbvpi_modelsim.dll" top.fir_core -do "run -all; quit" -gDATA_W=16 -gN_TAPS=64 -gCOEF_W=16 
+# Start time: 11:52:27 on Dec 18,2026
+# ** Note: (vsim-8009) Loading existing optimized design _opt
+#      -.--ns INFO     gpi                                ..\gpi\GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '<python>\python312.dll'
+#      -.--ns INFO     gpi                                ..\gpi\GpiCommon.cpp:234  in gpi_load_users                  Running entry func 'initialize' from loaded library 'E:\fpga-fir-avalon\.venv\Lib\site-packages\cocotb\simulator.cp312-win_amd64.pyd'
+#      -.--ns INFO     pygpi                              ..ib\pygpi\embed.cpp:115  in initialize                      Using Python 3.12.10 interpreter at E:\fpga-fir-avalon\.venv\Scripts\python.exe
+#      -.--ns INFO     gpi                                ..\gpi\GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+#      -.--ns INFO     gpi                                ..\gpi\GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: FLI support registered
+# run -all
+#      0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1797574948
+# 
+#      0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from E:\fpga-fir-avalon\.venv\Lib\site-packages\cocotb
+# 
+#      0.00ns INFO     cocotb.initialize                  Running on ModelSim for Questa Altera Starter FPGA Edition-64 version 2025.1 2025.05
+# 
+#      0.00ns INFO     cocotb.regression                  Running tests
+# 
+#      0.00ns INFO     cocotb.regression                  running test_fir_core.impulse_response (1/4)
+# 
+#    895.00ns INFO     cocotb.regression                  test_fir_core.impulse_response passed
+# 
+#    895.00ns INFO     cocotb.regression                  running test_fir_core.step_response (2/4)
+# 
+#   2380.00ns INFO     cocotb.regression                  test_fir_core.step_response passed
+# 
+#   2380.00ns INFO     cocotb.regression                  running test_fir_core.latency_matches (3/4)
+# 
+#   2505.00ns INFO     cocotb.fir_core                    measured latency: 9 cycles
+# 
+#   2505.00ns INFO     cocotb.regression                  test_fir_core.latency_matches passed
+# 
+#   2505.00ns INFO     cocotb.regression                  running test_fir_core.random_with_gaps_stalls_and_saturation (4/4)
+# 
+#  43420.00ns INFO     cocotb.fir_core                    saturated outputs: 1436 of 2000
+# 
+#  43420.00ns INFO     cocotb.regression                  test_fir_core.random_with_gaps_stalls_and_saturation passed
+# 
+#  43420.00ns INFO     cocotb.regression                  **************************************************************************************************************
+# 
+#                                                         ** TEST                                                  STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+# 
+#                                                         **************************************************************************************************************
+# 
+#                                                         ** test_fir_core.impulse_response                         PASS         895.00           0.14       6392.86  **
+# 
+#                                                         ** test_fir_core.step_response                            PASS        1485.00           0.02      99000.00  **
+# 
+#                                                         ** test_fir_core.latency_matches                          PASS         125.00           0.00           inf  **
+# 
+#                                                         ** test_fir_core.random_with_gaps_stalls_and_saturation   PASS       40915.00           1.88      21821.33  **
+# 
+#                                                         **************************************************************************************************************
+# 
+#                                                         ** TESTS=4 PASS=4 FAIL=0 SKIP=0                                      43420.00           2.17      20000.00  **
+# 
+#                                                         **************************************************************************************************************
+# 
+# ** Note: $finish
+#    Time: 43420003 ps  Iteration: 2  Instance: /fir_core File: E:/fpga-fir-avalon/rtl/fir_core.sv
+# End time: 11:52:30 on Dec 18,2026, Elapsed time: 0:00:03
+# Errors: 0, Warnings: 0
+** Warning: (vlib-34) Library already exists at "top".
+Errors: 0, Warnings: 1
+** Note: (vlog-220) 'E:/Quartus/questa_fse/win64/../modelsim.ini' is used as the ini file.
+** Warning: E:\fpga-fir-avalon\rtl\fir_core.sv(22): (vlog-13314) Defaulting port 'coef' kind to 'var' rather than 'wire' due to default compile option setting of -svinputport=relaxed.
+Reading pref.tcl
+
+# 2025.2
+
+# ** Note: (vsim-220) 'E:/Quartus/questa_fse/win64/../modelsim.ini' is used as the ini file.
+# vsim -quiet -c -onfinish exit -pli "E:/fpga-fir-avalon/.venv/Lib/site-packages/cocotb/libs/cocotbvpi_modelsim.dll" top.fir_core -do "run -all; quit" -gDATA_W=12 -gN_TAPS=32 -gCOEF_W=16 
+# Start time: 11:52:31 on Dec 18,2026
+# ** Note: (vsim-8009) Loading existing optimized design _opt
+#      -.--ns INFO     gpi                                ..\gpi\GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '<python>\python312.dll'
+#      -.--ns INFO     gpi                                ..\gpi\GpiCommon.cpp:234  in gpi_load_users                  Running entry func 'initialize' from loaded library 'E:\fpga-fir-avalon\.venv\Lib\site-packages\cocotb\simulator.cp312-win_amd64.pyd'
+#      -.--ns INFO     pygpi                              ..ib\pygpi\embed.cpp:115  in initialize                      Using Python 3.12.10 interpreter at E:\fpga-fir-avalon\.venv\Scripts\python.exe
+#      -.--ns INFO     gpi                                ..\gpi\GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+#      -.--ns INFO     gpi                                ..\gpi\GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: FLI support registered
+# run -all
+#      0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1797574952
+# 
+#      0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from E:\fpga-fir-avalon\.venv\Lib\site-packages\cocotb
+# 
+#      0.00ns INFO     cocotb.initialize                  Running on ModelSim for Questa Altera Starter FPGA Edition-64 version 2025.1 2025.05
+# 
+#      0.00ns INFO     cocotb.regression                  Running tests
+# 
+#      0.00ns INFO     cocotb.regression                  running test_fir_core.impulse_response (1/4)
+# 
+#    555.00ns INFO     cocotb.regression                  test_fir_core.impulse_response passed
+# 
+#    555.00ns INFO     cocotb.regression                  running test_fir_core.step_response (2/4)
+# 
+#   1380.00ns INFO     cocotb.regression                  test_fir_core.step_response passed
+# 
+#   1380.00ns INFO     cocotb.regression                  running test_fir_core.latency_matches (3/4)
+# 
+#   1495.00ns INFO     cocotb.fir_core                    measured latency: 8 cycles
+# 
+#   1495.00ns INFO     cocotb.regression                  test_fir_core.latency_matches passed
+# 
+#   1495.00ns INFO     cocotb.regression                  running test_fir_core.random_with_gaps_stalls_and_saturation (4/4)
+# 
+#  42480.00ns INFO     cocotb.fir_core                    saturated outputs: 1267 of 2000
+# 
+#  42480.00ns INFO     cocotb.regression                  test_fir_core.random_with_gaps_stalls_and_saturation passed
+# 
+#  42480.00ns INFO     cocotb.regression                  **************************************************************************************************************
+# 
+#                                                         ** TEST                                                  STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+# 
+#                                                         **************************************************************************************************************
+# 
+#                                                         ** test_fir_core.impulse_response                         PASS         555.00           0.14       3936.17  **
+# 
+#                                                         ** test_fir_core.step_response                            PASS         825.00           0.00           inf  **
+# 
+#                                                         ** test_fir_core.latency_matches                          PASS         115.00           0.00           inf  **
+# 
+#                                                         ** test_fir_core.random_with_gaps_stalls_and_saturation   PASS       40985.00           1.73      23622.48  **
+# 
+#                                                         **************************************************************************************************************
+# 
+#                                                         ** TESTS=4 PASS=4 FAIL=0 SKIP=0                                      42480.00           2.03      20905.51  **
+# 
+#                                                         **************************************************************************************************************
+# 
+# ** Note: $finish
+#    Time: 42480003 ps  Iteration: 2  Instance: /fir_core File: E:/fpga-fir-avalon/rtl/fir_core.sv
+# End time: 11:52:34 on Dec 18,2026, Elapsed time: 0:00:03
+# Errors: 0, Warnings: 0
+** Warning: (vlib-34) Library already exists at "top".
+Errors: 0, Warnings: 1
+** Note: (vlog-220) 'E:/Quartus/questa_fse/win64/../modelsim.ini' is used as the ini file.
+** Warning: E:\fpga-fir-avalon\rtl\fir_core.sv(22): (vlog-13314) Defaulting port 'coef' kind to 'var' rather than 'wire' due to default compile option setting of -svinputport=relaxed.
+Reading pref.tcl
+
+# 2025.2
+
+# ** Note: (vsim-220) 'E:/Quartus/questa_fse/win64/../modelsim.ini' is used as the ini file.
+# vsim -quiet -c -onfinish exit -pli "E:/fpga-fir-avalon/.venv/Lib/site-packages/cocotb/libs/cocotbvpi_modelsim.dll" top.fir_core -do "run -all; quit" -gDATA_W=12 -gN_TAPS=16 -gCOEF_W=10 
+# Start time: 11:52:35 on Dec 18,2026
+# ** Note: (vsim-8009) Loading existing optimized design _opt
+#      -.--ns INFO     gpi                                ..\gpi\GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '<python>\python312.dll'
+#      -.--ns INFO     gpi                                ..\gpi\GpiCommon.cpp:234  in gpi_load_users                  Running entry func 'initialize' from loaded library 'E:\fpga-fir-avalon\.venv\Lib\site-packages\cocotb\simulator.cp312-win_amd64.pyd'
+#      -.--ns INFO     pygpi                              ..ib\pygpi\embed.cpp:115  in initialize                      Using Python 3.12.10 interpreter at E:\fpga-fir-avalon\.venv\Scripts\python.exe
+#      -.--ns INFO     gpi                                ..\gpi\GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+#      -.--ns INFO     gpi                                ..\gpi\GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: FLI support registered
+# run -all
+#      0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1797574955
+# 
+#      0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from E:\fpga-fir-avalon\.venv\Lib\site-packages\cocotb
+# 
+#      0.00ns INFO     cocotb.initialize                  Running on ModelSim for Questa Altera Starter FPGA Edition-64 version 2025.1 2025.05
+# 
+#      0.00ns INFO     cocotb.regression                  Running tests
+# 
+#      0.00ns INFO     cocotb.regression                  running test_fir_core.impulse_response (1/4)
+# 
+#    375.00ns INFO     cocotb.regression                  test_fir_core.impulse_response passed
+# 
+#    375.00ns INFO     cocotb.regression                  running test_fir_core.step_response (2/4)
+# 
+#    860.00ns INFO     cocotb.regression                  test_fir_core.step_response passed
+# 
+#    860.00ns INFO     cocotb.regression                  running test_fir_core.latency_matches (3/4)
+# 
+#    965.00ns INFO     cocotb.fir_core                    measured latency: 7 cycles
+# 
+#    965.00ns INFO     cocotb.regression                  test_fir_core.latency_matches passed
+# 
+#    965.00ns INFO     cocotb.regression                  running test_fir_core.random_with_gaps_stalls_and_saturation (4/4)
+# 
+#  42210.00ns INFO     cocotb.fir_core                    saturated outputs: 0 of 2000
+# 
+#  42210.00ns INFO     cocotb.regression                  test_fir_core.random_with_gaps_stalls_and_saturation passed
+# 
+#  42210.00ns INFO     cocotb.regression                  **************************************************************************************************************
+# 
+#                                                         ** TEST                                                  STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+# 
+#                                                         **************************************************************************************************************
+# 
+#                                                         ** test_fir_core.impulse_response                         PASS         375.00           0.12       3000.00  **
+# 
+#                                                         ** test_fir_core.step_response                            PASS         485.00           0.00           inf  **
+# 
+#                                                         ** test_fir_core.latency_matches                          PASS         105.00           0.00           inf  **
+# 
+#                                                         ** test_fir_core.random_with_gaps_stalls_and_saturation   PASS       41245.00           1.56      26388.36  **
+# 
+#                                                         **************************************************************************************************************
+# 
+#                                                         ** TESTS=4 PASS=4 FAIL=0 SKIP=0                                      42210.00           1.86      22693.55  **
+# 
+#                                                         **************************************************************************************************************
+# 
+# ** Note: $finish
+#    Time: 42210003 ps  Iteration: 2  Instance: /fir_core File: E:/fpga-fir-avalon/rtl/fir_core.sv
+# End time: 11:52:37 on Dec 18,2026, Elapsed time: 0:00:02
+# Errors: 0, Warnings: 0
+SWEEP N_TAPS=8 DATA_W=16 COEF_W=16: 4 tests, 0 failed
+SWEEP N_TAPS=32 DATA_W=16 COEF_W=16: 4 tests, 0 failed
+SWEEP N_TAPS=64 DATA_W=16 COEF_W=16: 4 tests, 0 failed
+SWEEP N_TAPS=32 DATA_W=12 COEF_W=16: 4 tests, 0 failed
+SWEEP N_TAPS=16 DATA_W=12 COEF_W=10: 4 tests, 0 failed

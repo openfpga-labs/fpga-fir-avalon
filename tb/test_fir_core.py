@@ -1,14 +1,22 @@
 """fir_core tests. Every output is compared bit-exactly with the Python model."""
+import math
+import os
 import random
 
 import cocotb
 from cocotb.clock import Clock
 from cocotb.triggers import FallingEdge
 
-from fir_model import FirModel
+from fir_model import FirModel, round_and_saturate
 
-LATENCY = 8  # clock edges from accepting a sample to seeing its output
-FULL_NEG = -32768
+# Sizes come from the run script so the same tests cover several configurations.
+DATA_W = int(os.getenv("FIR_DATA_W", "16"))
+COEF_W = int(os.getenv("FIR_COEF_W", "16"))
+N_TAPS = int(os.getenv("FIR_N_TAPS", "32"))
+LATENCY = math.ceil(math.log2(N_TAPS)) + 3  # clock edges from accepting a sample to its output
+FULL_NEG = -(1 << (DATA_W - 1))
+DATA_MAX = (1 << (DATA_W - 1)) - 1
+COEF_MAX = (1 << (COEF_W - 1)) - 1
 
 
 def random_coefs(rng, n, limit):
@@ -56,7 +64,7 @@ async def stream(dut, samples, rng=None):
 
 
 def check(results, coefs, samples):
-    model = FirModel(coefs)
+    model = FirModel(coefs, data_w=DATA_W)
     expected = []
     for s in samples:
         before = model.sat_count
@@ -70,24 +78,26 @@ def check(results, coefs, samples):
 @cocotb.test()
 async def impulse_response(dut):
     n = len(dut.coef)
-    coefs = random_coefs(random.Random(2), n, 32767)
+    coefs = random_coefs(random.Random(2), n, COEF_MAX)
     await setup(dut, coefs)
     # -32768 is exactly -1.0 in Q1.15, so the output is the negated coefficients.
     samples = [FULL_NEG] + [0] * (n + 4)
     results = await stream(dut, samples)
     check(results, coefs, samples)
-    assert [v for v, _ in results[:n]] == [-h for h in coefs]
+    if DATA_W == 15 + 1 and COEF_W == 16:  # exactly -1.0 in Q1.15 only for 16-bit data
+        assert [v for v, _ in results[:n]] == [-h for h in coefs]
 
 
 @cocotb.test()
 async def step_response(dut):
     n = len(dut.coef)
-    coefs = random_coefs(random.Random(3), n, 1500)
+    coefs = random_coefs(random.Random(3), n, COEF_MAX // 20)
     await setup(dut, coefs)
-    samples = [20000] * (2 * n)
+    level = DATA_MAX * 6 // 10
+    samples = [level] * (2 * n)
     results = await stream(dut, samples)
     check(results, coefs, samples)
-    settled = (20000 * sum(coefs) + (1 << 14)) >> 15
+    settled, _ = round_and_saturate(level * sum(coefs), DATA_W, 15)
     assert all(v == settled for v, _ in results[n - 1:])
 
 
@@ -111,11 +121,14 @@ async def latency_matches(dut):
 async def random_with_gaps_stalls_and_saturation(dut):
     rng = random.Random(4)
     n = len(dut.coef)
-    coefs = random_coefs(rng, n, 32767)  # large enough to saturate often
+    coefs = random_coefs(rng, n, COEF_MAX)  # large enough to saturate often
     await setup(dut, coefs)
-    samples = [rng.randint(-32768, 32767) for _ in range(2000)]
+    samples = [rng.randint(FULL_NEG, DATA_MAX) for _ in range(2000)]
     results = await stream(dut, samples, rng)
     check(results, coefs, samples)
     saturated = sum(s for _, s in results)
     dut._log.info("saturated outputs: %d of %d", saturated, len(results))
-    assert 0 < saturated < len(results)
+    # Saturation is only possible if the largest possible sum exceeds the output range.
+    can_saturate = n * (1 << (DATA_W - 1)) * (1 << (COEF_W - 1)) >> 15 > DATA_MAX
+    assert saturated < len(results)
+    assert saturated > 0 or not can_saturate
