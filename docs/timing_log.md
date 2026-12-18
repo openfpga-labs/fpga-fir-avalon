@@ -24,3 +24,14 @@ Reports: `results/fir_avalon_before_clock_pin.*`, `results/fir_avalon_after_cloc
 | Met first time | 206.23 MHz | +0.151 ns | 847 | 2336 | 16 |
 
 Reports: `results/fir_avalon_registers.*`.
+
+## Round 3: full Platform Designer system (`fir_top`)
+
+| | Fmax (slow 85 C) | Setup slack | ALMs | Registers | DSP blocks |
+|---|---|---|---|---|---|
+| Built by hand in the Quartus GUI | 231.75 MHz | +0.685 ns | 850 | 2334 | 16 |
+
+Same RTL as round 2, wrapped by the generated `fir_system`. Fmax differs from
+round 2 because placement changed with the new top level; the logic is the same.
+
+Reports: `results/fir_top_system.*`.

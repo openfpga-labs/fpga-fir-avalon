@@ -1,0 +1,892 @@
+Timing Analyzer report for fir_top
+Fri Dec 18 11:48:53 2026
+Quartus Prime Version 25.1std.0 Build 1129 10/21/2025 SC Lite Edition
+
+
+---------------------
+; Table of Contents ;
+---------------------
+  1. Legal Notice
+  2. Timing Analyzer Summary
+  3. Parallel Compilation
+  4. SDC File List
+  5. Clocks
+  6. Slow 1100mV 85C Model Fmax Summary
+  7. Timing Closure Recommendations
+  8. Slow 1100mV 85C Model Setup Summary
+  9. Slow 1100mV 85C Model Hold Summary
+ 10. Slow 1100mV 85C Model Recovery Summary
+ 11. Slow 1100mV 85C Model Removal Summary
+ 12. Slow 1100mV 85C Model Minimum Pulse Width Summary
+ 13. Slow 1100mV 85C Model Metastability Summary
+ 14. Slow 1100mV 0C Model Fmax Summary
+ 15. Slow 1100mV 0C Model Setup Summary
+ 16. Slow 1100mV 0C Model Hold Summary
+ 17. Slow 1100mV 0C Model Recovery Summary
+ 18. Slow 1100mV 0C Model Removal Summary
+ 19. Slow 1100mV 0C Model Minimum Pulse Width Summary
+ 20. Slow 1100mV 0C Model Metastability Summary
+ 21. Fast 1100mV 85C Model Setup Summary
+ 22. Fast 1100mV 85C Model Hold Summary
+ 23. Fast 1100mV 85C Model Recovery Summary
+ 24. Fast 1100mV 85C Model Removal Summary
+ 25. Fast 1100mV 85C Model Minimum Pulse Width Summary
+ 26. Fast 1100mV 85C Model Metastability Summary
+ 27. Fast 1100mV 0C Model Setup Summary
+ 28. Fast 1100mV 0C Model Hold Summary
+ 29. Fast 1100mV 0C Model Recovery Summary
+ 30. Fast 1100mV 0C Model Removal Summary
+ 31. Fast 1100mV 0C Model Minimum Pulse Width Summary
+ 32. Fast 1100mV 0C Model Metastability Summary
+ 33. Multicorner Timing Analysis Summary
+ 34. Board Trace Model Assignments
+ 35. Input Transition Times
+ 36. Signal Integrity Metrics (Slow 1100mv 0c Model)
+ 37. Signal Integrity Metrics (Slow 1100mv 85c Model)
+ 38. Signal Integrity Metrics (Fast 1100mv 0c Model)
+ 39. Signal Integrity Metrics (Fast 1100mv 85c Model)
+ 40. Setup Transfers
+ 41. Hold Transfers
+ 42. Recovery Transfers
+ 43. Removal Transfers
+ 44. Report TCCS
+ 45. Report RSKM
+ 46. Unconstrained Paths Summary
+ 47. Clock Status Summary
+ 48. Unconstrained Input Ports
+ 49. Unconstrained Output Ports
+ 50. Unconstrained Input Ports
+ 51. Unconstrained Output Ports
+ 52. Timing Analyzer Messages
+
+
+
+----------------
+; Legal Notice ;
+----------------
+Copyright (C) 2025  Altera Corporation. All rights reserved.
+Your use of Altera Corporation's design tools, logic functions 
+and other software and tools, and any partner logic 
+functions, and any output files from any of the foregoing 
+(including device programming or simulation files), and any 
+associated documentation or information are expressly subject 
+to the terms and conditions of the Altera Program License 
+Subscription Agreement, the Altera Quartus Prime License Agreement,
+the Altera IP License Agreement, or other applicable license
+agreement, including, without limitation, that your use is for
+the sole purpose of programming logic devices manufactured by
+Altera and sold by Altera or its authorized distributors.  Please
+refer to the Altera Software License Subscription Agreements 
+on the Quartus Prime software download page.
+
+
+
++---------------------------------------------------------------------------------+
+; Timing Analyzer Summary                                                         ;
++-----------------------+---------------------------------------------------------+
+; Quartus Prime Version ; Version 25.1std.0 Build 1129 10/21/2025 SC Lite Edition ;
+; Timing Analyzer       ; Legacy Timing Analyzer                                  ;
+; Revision Name         ; fir_top                                                 ;
+; Device Family         ; Cyclone V                                               ;
+; Device Name           ; 5CSEMA5F31C6                                            ;
+; Timing Models         ; Final                                                   ;
+; Delay Model           ; Combined                                                ;
+; Rise/Fall Delays      ; Enabled                                                 ;
++-----------------------+---------------------------------------------------------+
+
+
++------------------------------------------+
+; Parallel Compilation                     ;
++----------------------------+-------------+
+; Processors                 ; Number      ;
++----------------------------+-------------+
+; Number detected on machine ; 16          ;
+; Maximum allowed            ; 12          ;
+;                            ;             ;
+; Average used               ; 2.86        ;
+; Maximum used               ; 12          ;
+;                            ;             ;
+; Usage by Processor         ; % Time Used ;
+;     Processor 1            ; 100.0%      ;
+;     Processor 2            ;  18.3%      ;
+;     Processor 3            ;  18.0%      ;
+;     Processor 4            ;  18.0%      ;
+;     Processor 5            ;  16.7%      ;
+;     Processor 6            ;  16.6%      ;
+;     Processor 7            ;  16.6%      ;
+;     Processor 8            ;  16.6%      ;
+;     Processor 9            ;  16.5%      ;
+;     Processor 10           ;  16.4%      ;
+;     Processor 11           ;  16.4%      ;
+;     Processor 12           ;  16.3%      ;
++----------------------------+-------------+
+
+
++----------------------------------------------------------------+
+; SDC File List                                                  ;
++----------------------------+--------+--------------------------+
+; SDC File Path              ; Status ; Read at                  ;
++----------------------------+--------+--------------------------+
+; ../constraints/fir_top.sdc ; OK     ; Fri Dec 18 11:48:50 2026 ;
++----------------------------+--------+--------------------------+
+
+
++--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Clocks                                                                                                                                                                         ;
++------------+------+--------+-----------+-------+-------+------------+-----------+-------------+-------+--------+-----------+------------+----------+--------+--------+---------+
+; Clock Name ; Type ; Period ; Frequency ; Rise  ; Fall  ; Duty Cycle ; Divide by ; Multiply by ; Phase ; Offset ; Edge List ; Edge Shift ; Inverted ; Master ; Source ; Targets ;
++------------+------+--------+-----------+-------+-------+------------+-----------+-------------+-------+--------+-----------+------------+----------+--------+--------+---------+
+; clk        ; Base ; 5.000  ; 200.0 MHz ; 0.000 ; 2.500 ;            ;           ;             ;       ;        ;           ;            ;          ;        ;        ; { clk } ;
++------------+------+--------+-----------+-------+-------+------------+-----------+-------------+-------+--------+-----------+------------+----------+--------+--------+---------+
+
+
++--------------------------------------------------+
+; Slow 1100mV 85C Model Fmax Summary               ;
++------------+-----------------+------------+------+
+; Fmax       ; Restricted Fmax ; Clock Name ; Note ;
++------------+-----------------+------------+------+
+; 231.75 MHz ; 231.75 MHz      ; clk        ;      ;
++------------+-----------------+------------+------+
+This panel reports FMAX for every clock in the design, regardless of the user-specified clock periods.  FMAX is only computed for paths where the source and destination registers or ports are driven by the same clock.  Paths of different clocks, including generated clocks, are ignored.  For paths between a clock and its inversion, FMAX is computed as if the rising and falling edges are scaled along with FMAX, such that the duty cycle (in terms of a percentage) is maintained. Altera recommends that you always use clock constraints and other slack reports for sign-off analysis.
+
+
+----------------------------------
+; Timing Closure Recommendations ;
+----------------------------------
+HTML report is unavailable in plain text report export.
+
+
++-------------------------------------+
+; Slow 1100mV 85C Model Setup Summary ;
++-------+-------+---------------------+
+; Clock ; Slack ; End Point TNS       ;
++-------+-------+---------------------+
+; clk   ; 0.685 ; 0.000               ;
++-------+-------+---------------------+
+
+
++------------------------------------+
+; Slow 1100mV 85C Model Hold Summary ;
++-------+-------+--------------------+
+; Clock ; Slack ; End Point TNS      ;
++-------+-------+--------------------+
+; clk   ; 0.189 ; 0.000              ;
++-------+-------+--------------------+
+
+
++----------------------------------------+
+; Slow 1100mV 85C Model Recovery Summary ;
++-------+-------+------------------------+
+; Clock ; Slack ; End Point TNS          ;
++-------+-------+------------------------+
+; clk   ; 1.743 ; 0.000                  ;
++-------+-------+------------------------+
+
+
++---------------------------------------+
+; Slow 1100mV 85C Model Removal Summary ;
++-------+-------+-----------------------+
+; Clock ; Slack ; End Point TNS         ;
++-------+-------+-----------------------+
+; clk   ; 0.571 ; 0.000                 ;
++-------+-------+-----------------------+
+
+
++---------------------------------------------------+
+; Slow 1100mV 85C Model Minimum Pulse Width Summary ;
++-------+-------+-----------------------------------+
+; Clock ; Slack ; End Point TNS                     ;
++-------+-------+-----------------------------------+
+; clk   ; 1.775 ; 0.000                             ;
++-------+-------+-----------------------------------+
+
+
+-----------------------------------------------
+; Slow 1100mV 85C Model Metastability Summary ;
+-----------------------------------------------
+The design MTBF is not calculated because there are no specified synchronizers in the design.
+Number of Synchronizer Chains Found: 496
+Shortest Synchronizer Chain: 2 Registers
+Fraction of Chains for which MTBFs Could Not be Calculated: 1.000
+Worst Case Available Settling Time: 2.657 ns
+
+
+
+
++--------------------------------------------------+
+; Slow 1100mV 0C Model Fmax Summary                ;
++------------+-----------------+------------+------+
+; Fmax       ; Restricted Fmax ; Clock Name ; Note ;
++------------+-----------------+------------+------+
+; 234.74 MHz ; 234.74 MHz      ; clk        ;      ;
++------------+-----------------+------------+------+
+This panel reports FMAX for every clock in the design, regardless of the user-specified clock periods.  FMAX is only computed for paths where the source and destination registers or ports are driven by the same clock.  Paths of different clocks, including generated clocks, are ignored.  For paths between a clock and its inversion, FMAX is computed as if the rising and falling edges are scaled along with FMAX, such that the duty cycle (in terms of a percentage) is maintained. Altera recommends that you always use clock constraints and other slack reports for sign-off analysis.
+
+
++------------------------------------+
+; Slow 1100mV 0C Model Setup Summary ;
++-------+-------+--------------------+
+; Clock ; Slack ; End Point TNS      ;
++-------+-------+--------------------+
+; clk   ; 0.740 ; 0.000              ;
++-------+-------+--------------------+
+
+
++-----------------------------------+
+; Slow 1100mV 0C Model Hold Summary ;
++-------+-------+-------------------+
+; Clock ; Slack ; End Point TNS     ;
++-------+-------+-------------------+
+; clk   ; 0.048 ; 0.000             ;
++-------+-------+-------------------+
+
+
++---------------------------------------+
+; Slow 1100mV 0C Model Recovery Summary ;
++-------+-------+-----------------------+
+; Clock ; Slack ; End Point TNS         ;
++-------+-------+-----------------------+
+; clk   ; 1.880 ; 0.000                 ;
++-------+-------+-----------------------+
+
+
++--------------------------------------+
+; Slow 1100mV 0C Model Removal Summary ;
++-------+-------+----------------------+
+; Clock ; Slack ; End Point TNS        ;
++-------+-------+----------------------+
+; clk   ; 0.526 ; 0.000                ;
++-------+-------+----------------------+
+
+
++--------------------------------------------------+
+; Slow 1100mV 0C Model Minimum Pulse Width Summary ;
++-------+-------+----------------------------------+
+; Clock ; Slack ; End Point TNS                    ;
++-------+-------+----------------------------------+
+; clk   ; 1.775 ; 0.000                            ;
++-------+-------+----------------------------------+
+
+
+----------------------------------------------
+; Slow 1100mV 0C Model Metastability Summary ;
+----------------------------------------------
+The design MTBF is not calculated because there are no specified synchronizers in the design.
+Number of Synchronizer Chains Found: 496
+Shortest Synchronizer Chain: 2 Registers
+Fraction of Chains for which MTBFs Could Not be Calculated: 1.000
+Worst Case Available Settling Time: 2.815 ns
+
+
+
+
++-------------------------------------+
+; Fast 1100mV 85C Model Setup Summary ;
++-------+-------+---------------------+
+; Clock ; Slack ; End Point TNS       ;
++-------+-------+---------------------+
+; clk   ; 2.363 ; 0.000               ;
++-------+-------+---------------------+
+
+
++------------------------------------+
+; Fast 1100mV 85C Model Hold Summary ;
++-------+-------+--------------------+
+; Clock ; Slack ; End Point TNS      ;
++-------+-------+--------------------+
+; clk   ; 0.160 ; 0.000              ;
++-------+-------+--------------------+
+
+
++----------------------------------------+
+; Fast 1100mV 85C Model Recovery Summary ;
++-------+-------+------------------------+
+; Clock ; Slack ; End Point TNS          ;
++-------+-------+------------------------+
+; clk   ; 2.817 ; 0.000                  ;
++-------+-------+------------------------+
+
+
++---------------------------------------+
+; Fast 1100mV 85C Model Removal Summary ;
++-------+-------+-----------------------+
+; Clock ; Slack ; End Point TNS         ;
++-------+-------+-----------------------+
+; clk   ; 0.305 ; 0.000                 ;
++-------+-------+-----------------------+
+
+
++---------------------------------------------------+
+; Fast 1100mV 85C Model Minimum Pulse Width Summary ;
++-------+-------+-----------------------------------+
+; Clock ; Slack ; End Point TNS                     ;
++-------+-------+-----------------------------------+
+; clk   ; 1.902 ; 0.000                             ;
++-------+-------+-----------------------------------+
+
+
+-----------------------------------------------
+; Fast 1100mV 85C Model Metastability Summary ;
+-----------------------------------------------
+The design MTBF is not calculated because there are no specified synchronizers in the design.
+Number of Synchronizer Chains Found: 496
+Shortest Synchronizer Chain: 2 Registers
+Fraction of Chains for which MTBFs Could Not be Calculated: 1.000
+Worst Case Available Settling Time: 3.370 ns
+
+
+
+
++------------------------------------+
+; Fast 1100mV 0C Model Setup Summary ;
++-------+-------+--------------------+
+; Clock ; Slack ; End Point TNS      ;
++-------+-------+--------------------+
+; clk   ; 2.295 ; 0.000              ;
++-------+-------+--------------------+
+
+
++-----------------------------------+
+; Fast 1100mV 0C Model Hold Summary ;
++-------+-------+-------------------+
+; Clock ; Slack ; End Point TNS     ;
++-------+-------+-------------------+
+; clk   ; 0.076 ; 0.000             ;
++-------+-------+-------------------+
+
+
++---------------------------------------+
+; Fast 1100mV 0C Model Recovery Summary ;
++-------+-------+-----------------------+
+; Clock ; Slack ; End Point TNS         ;
++-------+-------+-----------------------+
+; clk   ; 3.054 ; 0.000                 ;
++-------+-------+-----------------------+
+
+
++--------------------------------------+
+; Fast 1100mV 0C Model Removal Summary ;
++-------+-------+----------------------+
+; Clock ; Slack ; End Point TNS        ;
++-------+-------+----------------------+
+; clk   ; 0.272 ; 0.000                ;
++-------+-------+----------------------+
+
+
++--------------------------------------------------+
+; Fast 1100mV 0C Model Minimum Pulse Width Summary ;
++-------+-------+----------------------------------+
+; Clock ; Slack ; End Point TNS                    ;
++-------+-------+----------------------------------+
+; clk   ; 1.906 ; 0.000                            ;
++-------+-------+----------------------------------+
+
+
+----------------------------------------------
+; Fast 1100mV 0C Model Metastability Summary ;
+----------------------------------------------
+The design MTBF is not calculated because there are no specified synchronizers in the design.
+Number of Synchronizer Chains Found: 496
+Shortest Synchronizer Chain: 2 Registers
+Fraction of Chains for which MTBFs Could Not be Calculated: 1.000
+Worst Case Available Settling Time: 3.580 ns
+
+
+
+
++-----------------------------------------------------------------------------+
+; Multicorner Timing Analysis Summary                                         ;
++------------------+-------+-------+----------+---------+---------------------+
+; Clock            ; Setup ; Hold  ; Recovery ; Removal ; Minimum Pulse Width ;
++------------------+-------+-------+----------+---------+---------------------+
+; Worst-case Slack ; 0.685 ; 0.048 ; 1.743    ; 0.272   ; 1.775               ;
+;  clk             ; 0.685 ; 0.048 ; 1.743    ; 0.272   ; 1.775               ;
+; Design-wide TNS  ; 0.0   ; 0.0   ; 0.0      ; 0.0     ; 0.0                 ;
+;  clk             ; 0.000 ; 0.000 ; 0.000    ; 0.000   ; 0.000               ;
++------------------+-------+-------+----------+---------+---------------------+
+
+
++--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Board Trace Model Assignments                                                                                                                                                                                                                                                                                                                                                                          ;
++-----+--------------+-------------------+-------------------------+-------------------------+---------------+---------------------+----------------+------------------+--------+------------------+------------------------+------------------------+--------------+---------------+-----------------+-------+---------------------+--------------------+---------------+-----------------+-------------+
+; Pin ; I/O Standard ; Near Tline Length ; Near Tline L per Length ; Near Tline C per Length ; Near Series R ; Near Differential R ; Near Pull-up R ; Near Pull-down R ; Near C ; Far Tline Length ; Far Tline L per Length ; Far Tline C per Length ; Far Series R ; Far Pull-up R ; Far Pull-down R ; Far C ; Termination Voltage ; Far Differential R ; EBD File Name ; EBD Signal Name ; EBD Far-end ;
++-----+--------------+-------------------+-------------------------+-------------------------+---------------+---------------------+----------------+------------------+--------+------------------+------------------------+------------------------+--------------+---------------+-----------------+-------+---------------------+--------------------+---------------+-----------------+-------------+
+
+
++--------------------------------------------------------+
+; Input Transition Times                                 ;
++-----+--------------+-----------------+-----------------+
+; Pin ; I/O Standard ; 10-90 Rise Time ; 90-10 Fall Time ;
++-----+--------------+-----------------+-----------------+
+; clk ; 2.5 V        ; 2000 ps         ; 2000 ps         ;
++-----+--------------+-----------------+-----------------+
+
+
++----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Signal Integrity Metrics (Slow 1100mv 0c Model)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  ;
++-----+--------------+---------------------+---------------------+------------------------------+------------------------------+---------------------+---------------------+--------------------------------------+--------------------------------------+-----------------------------+-----------------------------+----------------------------+----------------------------+-----------------------------+-----------------------------+--------------------+--------------------+-------------------------------------+-------------------------------------+----------------------------+----------------------------+---------------------------+---------------------------+
+; Pin ; I/O Standard ; Board Delay on Rise ; Board Delay on Fall ; Steady State Voh at FPGA Pin ; Steady State Vol at FPGA Pin ; Voh Max at FPGA Pin ; Vol Min at FPGA Pin ; Ringback Voltage on Rise at FPGA Pin ; Ringback Voltage on Fall at FPGA Pin ; 10-90 Rise Time at FPGA Pin ; 90-10 Fall Time at FPGA Pin ; Monotonic Rise at FPGA Pin ; Monotonic Fall at FPGA Pin ; Steady State Voh at Far-end ; Steady State Vol at Far-end ; Voh Max at Far-end ; Vol Min at Far-end ; Ringback Voltage on Rise at Far-end ; Ringback Voltage on Fall at Far-end ; 10-90 Rise Time at Far-end ; 90-10 Fall Time at Far-end ; Monotonic Rise at Far-end ; Monotonic Fall at Far-end ;
++-----+--------------+---------------------+---------------------+------------------------------+------------------------------+---------------------+---------------------+--------------------------------------+--------------------------------------+-----------------------------+-----------------------------+----------------------------+----------------------------+-----------------------------+-----------------------------+--------------------+--------------------+-------------------------------------+-------------------------------------+----------------------------+----------------------------+---------------------------+---------------------------+
+
+
++----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Signal Integrity Metrics (Slow 1100mv 85c Model)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 ;
++-----+--------------+---------------------+---------------------+------------------------------+------------------------------+---------------------+---------------------+--------------------------------------+--------------------------------------+-----------------------------+-----------------------------+----------------------------+----------------------------+-----------------------------+-----------------------------+--------------------+--------------------+-------------------------------------+-------------------------------------+----------------------------+----------------------------+---------------------------+---------------------------+
+; Pin ; I/O Standard ; Board Delay on Rise ; Board Delay on Fall ; Steady State Voh at FPGA Pin ; Steady State Vol at FPGA Pin ; Voh Max at FPGA Pin ; Vol Min at FPGA Pin ; Ringback Voltage on Rise at FPGA Pin ; Ringback Voltage on Fall at FPGA Pin ; 10-90 Rise Time at FPGA Pin ; 90-10 Fall Time at FPGA Pin ; Monotonic Rise at FPGA Pin ; Monotonic Fall at FPGA Pin ; Steady State Voh at Far-end ; Steady State Vol at Far-end ; Voh Max at Far-end ; Vol Min at Far-end ; Ringback Voltage on Rise at Far-end ; Ringback Voltage on Fall at Far-end ; 10-90 Rise Time at Far-end ; 90-10 Fall Time at Far-end ; Monotonic Rise at Far-end ; Monotonic Fall at Far-end ;
++-----+--------------+---------------------+---------------------+------------------------------+------------------------------+---------------------+---------------------+--------------------------------------+--------------------------------------+-----------------------------+-----------------------------+----------------------------+----------------------------+-----------------------------+-----------------------------+--------------------+--------------------+-------------------------------------+-------------------------------------+----------------------------+----------------------------+---------------------------+---------------------------+
+
+
++----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Signal Integrity Metrics (Fast 1100mv 0c Model)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  ;
++-----+--------------+---------------------+---------------------+------------------------------+------------------------------+---------------------+---------------------+--------------------------------------+--------------------------------------+-----------------------------+-----------------------------+----------------------------+----------------------------+-----------------------------+-----------------------------+--------------------+--------------------+-------------------------------------+-------------------------------------+----------------------------+----------------------------+---------------------------+---------------------------+
+; Pin ; I/O Standard ; Board Delay on Rise ; Board Delay on Fall ; Steady State Voh at FPGA Pin ; Steady State Vol at FPGA Pin ; Voh Max at FPGA Pin ; Vol Min at FPGA Pin ; Ringback Voltage on Rise at FPGA Pin ; Ringback Voltage on Fall at FPGA Pin ; 10-90 Rise Time at FPGA Pin ; 90-10 Fall Time at FPGA Pin ; Monotonic Rise at FPGA Pin ; Monotonic Fall at FPGA Pin ; Steady State Voh at Far-end ; Steady State Vol at Far-end ; Voh Max at Far-end ; Vol Min at Far-end ; Ringback Voltage on Rise at Far-end ; Ringback Voltage on Fall at Far-end ; 10-90 Rise Time at Far-end ; 90-10 Fall Time at Far-end ; Monotonic Rise at Far-end ; Monotonic Fall at Far-end ;
++-----+--------------+---------------------+---------------------+------------------------------+------------------------------+---------------------+---------------------+--------------------------------------+--------------------------------------+-----------------------------+-----------------------------+----------------------------+----------------------------+-----------------------------+-----------------------------+--------------------+--------------------+-------------------------------------+-------------------------------------+----------------------------+----------------------------+---------------------------+---------------------------+
+
+
++----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Signal Integrity Metrics (Fast 1100mv 85c Model)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 ;
++-----+--------------+---------------------+---------------------+------------------------------+------------------------------+---------------------+---------------------+--------------------------------------+--------------------------------------+-----------------------------+-----------------------------+----------------------------+----------------------------+-----------------------------+-----------------------------+--------------------+--------------------+-------------------------------------+-------------------------------------+----------------------------+----------------------------+---------------------------+---------------------------+
+; Pin ; I/O Standard ; Board Delay on Rise ; Board Delay on Fall ; Steady State Voh at FPGA Pin ; Steady State Vol at FPGA Pin ; Voh Max at FPGA Pin ; Vol Min at FPGA Pin ; Ringback Voltage on Rise at FPGA Pin ; Ringback Voltage on Fall at FPGA Pin ; 10-90 Rise Time at FPGA Pin ; 90-10 Fall Time at FPGA Pin ; Monotonic Rise at FPGA Pin ; Monotonic Fall at FPGA Pin ; Steady State Voh at Far-end ; Steady State Vol at Far-end ; Voh Max at Far-end ; Vol Min at Far-end ; Ringback Voltage on Rise at Far-end ; Ringback Voltage on Fall at Far-end ; 10-90 Rise Time at Far-end ; 90-10 Fall Time at Far-end ; Monotonic Rise at Far-end ; Monotonic Fall at Far-end ;
++-----+--------------+---------------------+---------------------+------------------------------+------------------------------+---------------------+---------------------+--------------------------------------+--------------------------------------+-----------------------------+-----------------------------+----------------------------+----------------------------+-----------------------------+-----------------------------+--------------------+--------------------+-------------------------------------+-------------------------------------+----------------------------+----------------------------+---------------------------+---------------------------+
+
+
++-------------------------------------------------------------------+
+; Setup Transfers                                                   ;
++------------+----------+----------+----------+----------+----------+
+; From Clock ; To Clock ; RR Paths ; FR Paths ; RF Paths ; FF Paths ;
++------------+----------+----------+----------+----------+----------+
+; clk        ; clk      ; 36316    ; 0        ; 0        ; 0        ;
++------------+----------+----------+----------+----------+----------+
+Entries labeled "false path" only account for clock-to-clock false paths and not path-based false paths. As a result, actual path counts may be lower than reported.
+
+
++-------------------------------------------------------------------+
+; Hold Transfers                                                    ;
++------------+----------+----------+----------+----------+----------+
+; From Clock ; To Clock ; RR Paths ; FR Paths ; RF Paths ; FF Paths ;
++------------+----------+----------+----------+----------+----------+
+; clk        ; clk      ; 36316    ; 0        ; 0        ; 0        ;
++------------+----------+----------+----------+----------+----------+
+Entries labeled "false path" only account for clock-to-clock false paths and not path-based false paths. As a result, actual path counts may be lower than reported.
+
+
++-------------------------------------------------------------------+
+; Recovery Transfers                                                ;
++------------+----------+----------+----------+----------+----------+
+; From Clock ; To Clock ; RR Paths ; FR Paths ; RF Paths ; FF Paths ;
++------------+----------+----------+----------+----------+----------+
+; clk        ; clk      ; 2383     ; 0        ; 0        ; 0        ;
++------------+----------+----------+----------+----------+----------+
+Entries labeled "false path" only account for clock-to-clock false paths and not path-based false paths. As a result, actual path counts may be lower than reported.
+
+
++-------------------------------------------------------------------+
+; Removal Transfers                                                 ;
++------------+----------+----------+----------+----------+----------+
+; From Clock ; To Clock ; RR Paths ; FR Paths ; RF Paths ; FF Paths ;
++------------+----------+----------+----------+----------+----------+
+; clk        ; clk      ; 2383     ; 0        ; 0        ; 0        ;
++------------+----------+----------+----------+----------+----------+
+Entries labeled "false path" only account for clock-to-clock false paths and not path-based false paths. As a result, actual path counts may be lower than reported.
+
+
+---------------
+; Report TCCS ;
+---------------
+No dedicated SERDES Transmitter circuitry present in device or used in design
+
+
+---------------
+; Report RSKM ;
+---------------
+No non-DPA dedicated SERDES Receiver circuitry present in device or used in design
+
+
++------------------------------------------------+
+; Unconstrained Paths Summary                    ;
++---------------------------------+-------+------+
+; Property                        ; Setup ; Hold ;
++---------------------------------+-------+------+
+; Illegal Clocks                  ; 0     ; 0    ;
+; Unconstrained Clocks            ; 0     ; 0    ;
+; Unconstrained Input Ports       ; 44    ; 44   ;
+; Unconstrained Input Port Paths  ; 7034  ; 7034 ;
+; Unconstrained Output Ports      ; 50    ; 50   ;
+; Unconstrained Output Port Paths ; 52    ; 52   ;
++---------------------------------+-------+------+
+
+
++-------------------------------------+
+; Clock Status Summary                ;
++--------+-------+------+-------------+
+; Target ; Clock ; Type ; Status      ;
++--------+-------+------+-------------+
+; clk    ; clk   ; Base ; Constrained ;
++--------+-------+------+-------------+
+
+
++----------------------------------------------------------------------------------------------------------+
+; Unconstrained Input Ports                                                                                ;
++-------------------+--------------------------------------------------------------------------------------+
+; Input Port        ; Comment                                                                              ;
++-------------------+--------------------------------------------------------------------------------------+
+; csr_address[0]    ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; csr_address[1]    ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; csr_address[2]    ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; csr_address[3]    ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; csr_address[4]    ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; csr_address[5]    ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; csr_address[6]    ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; csr_address[7]    ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; csr_read          ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; csr_write         ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; csr_writedata[0]  ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; csr_writedata[1]  ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; csr_writedata[2]  ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; csr_writedata[3]  ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; csr_writedata[4]  ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; csr_writedata[5]  ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; csr_writedata[6]  ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; csr_writedata[7]  ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; csr_writedata[8]  ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; csr_writedata[9]  ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; csr_writedata[10] ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; csr_writedata[11] ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; csr_writedata[12] ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; csr_writedata[13] ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; csr_writedata[14] ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; csr_writedata[15] ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; sink_data[0]      ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; sink_data[1]      ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; sink_data[2]      ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; sink_data[3]      ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; sink_data[4]      ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; sink_data[5]      ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; sink_data[6]      ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; sink_data[7]      ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; sink_data[8]      ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; sink_data[9]      ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; sink_data[10]     ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; sink_data[11]     ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; sink_data[12]     ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; sink_data[13]     ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; sink_data[14]     ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; sink_data[15]     ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; sink_valid        ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; source_ready      ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
++-------------------+--------------------------------------------------------------------------------------+
+
+
++----------------------------------------------------------------------------------------------------------+
+; Unconstrained Output Ports                                                                               ;
++------------------+---------------------------------------------------------------------------------------+
+; Output Port      ; Comment                                                                               ;
++------------------+---------------------------------------------------------------------------------------+
+; csr_readdata[0]  ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; csr_readdata[1]  ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; csr_readdata[2]  ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; csr_readdata[3]  ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; csr_readdata[4]  ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; csr_readdata[5]  ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; csr_readdata[6]  ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; csr_readdata[7]  ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; csr_readdata[8]  ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; csr_readdata[9]  ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; csr_readdata[10] ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; csr_readdata[11] ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; csr_readdata[12] ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; csr_readdata[13] ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; csr_readdata[14] ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; csr_readdata[15] ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; csr_readdata[16] ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; csr_readdata[17] ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; csr_readdata[18] ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; csr_readdata[19] ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; csr_readdata[20] ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; csr_readdata[21] ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; csr_readdata[22] ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; csr_readdata[23] ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; csr_readdata[24] ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; csr_readdata[25] ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; csr_readdata[26] ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; csr_readdata[27] ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; csr_readdata[28] ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; csr_readdata[29] ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; csr_readdata[30] ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; csr_readdata[31] ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; sink_ready       ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; source_data[0]   ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; source_data[1]   ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; source_data[2]   ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; source_data[3]   ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; source_data[4]   ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; source_data[5]   ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; source_data[6]   ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; source_data[7]   ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; source_data[8]   ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; source_data[9]   ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; source_data[10]  ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; source_data[11]  ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; source_data[12]  ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; source_data[13]  ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; source_data[14]  ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; source_data[15]  ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; source_valid     ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
++------------------+---------------------------------------------------------------------------------------+
+
+
++----------------------------------------------------------------------------------------------------------+
+; Unconstrained Input Ports                                                                                ;
++-------------------+--------------------------------------------------------------------------------------+
+; Input Port        ; Comment                                                                              ;
++-------------------+--------------------------------------------------------------------------------------+
+; csr_address[0]    ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; csr_address[1]    ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; csr_address[2]    ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; csr_address[3]    ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; csr_address[4]    ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; csr_address[5]    ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; csr_address[6]    ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; csr_address[7]    ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; csr_read          ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; csr_write         ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; csr_writedata[0]  ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; csr_writedata[1]  ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; csr_writedata[2]  ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; csr_writedata[3]  ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; csr_writedata[4]  ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; csr_writedata[5]  ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; csr_writedata[6]  ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; csr_writedata[7]  ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; csr_writedata[8]  ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; csr_writedata[9]  ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; csr_writedata[10] ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; csr_writedata[11] ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; csr_writedata[12] ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; csr_writedata[13] ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; csr_writedata[14] ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; csr_writedata[15] ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; sink_data[0]      ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; sink_data[1]      ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; sink_data[2]      ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; sink_data[3]      ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; sink_data[4]      ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; sink_data[5]      ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; sink_data[6]      ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; sink_data[7]      ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; sink_data[8]      ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; sink_data[9]      ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; sink_data[10]     ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; sink_data[11]     ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; sink_data[12]     ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; sink_data[13]     ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; sink_data[14]     ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; sink_data[15]     ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; sink_valid        ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; source_ready      ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
++-------------------+--------------------------------------------------------------------------------------+
+
+
++----------------------------------------------------------------------------------------------------------+
+; Unconstrained Output Ports                                                                               ;
++------------------+---------------------------------------------------------------------------------------+
+; Output Port      ; Comment                                                                               ;
++------------------+---------------------------------------------------------------------------------------+
+; csr_readdata[0]  ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; csr_readdata[1]  ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; csr_readdata[2]  ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; csr_readdata[3]  ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; csr_readdata[4]  ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; csr_readdata[5]  ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; csr_readdata[6]  ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; csr_readdata[7]  ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; csr_readdata[8]  ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; csr_readdata[9]  ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; csr_readdata[10] ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; csr_readdata[11] ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; csr_readdata[12] ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; csr_readdata[13] ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; csr_readdata[14] ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; csr_readdata[15] ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; csr_readdata[16] ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; csr_readdata[17] ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; csr_readdata[18] ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; csr_readdata[19] ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; csr_readdata[20] ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; csr_readdata[21] ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; csr_readdata[22] ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; csr_readdata[23] ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; csr_readdata[24] ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; csr_readdata[25] ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; csr_readdata[26] ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; csr_readdata[27] ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; csr_readdata[28] ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; csr_readdata[29] ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; csr_readdata[30] ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; csr_readdata[31] ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; sink_ready       ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; source_data[0]   ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; source_data[1]   ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; source_data[2]   ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; source_data[3]   ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; source_data[4]   ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; source_data[5]   ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; source_data[6]   ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; source_data[7]   ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; source_data[8]   ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; source_data[9]   ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; source_data[10]  ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; source_data[11]  ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; source_data[12]  ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; source_data[13]  ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; source_data[14]  ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; source_data[15]  ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; source_valid     ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
++------------------+---------------------------------------------------------------------------------------+
+
+
++--------------------------+
+; Timing Analyzer Messages ;
++--------------------------+
+Info: *******************************************************************
+Info: Running Quartus Prime Timing Analyzer
+    Info: Version 25.1std.0 Build 1129 10/21/2025 SC Lite Edition
+    Info: Processing started: Fri Dec 18 11:48:48 2026
+Info: Command: quartus_sta fir_top -c fir_top
+Info: qsta_default_script.tcl version: #1
+Warning (18236): Number of processors has not been specified which may cause overloading on shared machines.  Set the global assignment NUM_PARALLEL_PROCESSORS in your QSF to an appropriate value for best performance.
+Info (20030): Parallel compilation is enabled and will use 12 of the 12 processors detected
+Info (21076): High junction temperature operating condition is not set. Assuming a default value of '85'.
+Info (21076): Low junction temperature operating condition is not set. Assuming a default value of '0'.
+Info (332104): Reading SDC File: '../constraints/fir_top.sdc'
+Info (332151): Clock uncertainty is not calculated until you update the timing netlist.
+Info (332123): Deriving Clock Uncertainty. Please refer to report_sdc in the Timing Analyzer to see clock uncertainties.
+Info: Found TIMING_ANALYZER_REPORT_SCRIPT_INCLUDE_DEFAULT_ANALYSIS = ON
+Info: Analyzing Slow 1100mV 85C Model
+Info (332146): Worst-case setup slack is 0.685
+    Info (332119):     Slack       End Point TNS Clock 
+    Info (332119): ========= =================== =====================
+    Info (332119):     0.685               0.000 clk 
+Info (332146): Worst-case hold slack is 0.189
+    Info (332119):     Slack       End Point TNS Clock 
+    Info (332119): ========= =================== =====================
+    Info (332119):     0.189               0.000 clk 
+Info (332146): Worst-case recovery slack is 1.743
+    Info (332119):     Slack       End Point TNS Clock 
+    Info (332119): ========= =================== =====================
+    Info (332119):     1.743               0.000 clk 
+Info (332146): Worst-case removal slack is 0.571
+    Info (332119):     Slack       End Point TNS Clock 
+    Info (332119): ========= =================== =====================
+    Info (332119):     0.571               0.000 clk 
+Info (332146): Worst-case minimum pulse width slack is 1.775
+    Info (332119):     Slack       End Point TNS Clock 
+    Info (332119): ========= =================== =====================
+    Info (332119):     1.775               0.000 clk 
+Info (332114): Report Metastability: Found 496 synchronizer chains.
+    Info (332114): The design MTBF is not calculated because there are no specified synchronizers in the design.
+    Info (332114): Number of Synchronizer Chains Found: 496
+    Info (332114): Shortest Synchronizer Chain: 2 Registers
+    Info (332114): Fraction of Chains for which MTBFs Could Not be Calculated: 1.000
+    Info (332114): Worst Case Available Settling Time: 2.657 ns
+    Info (332114): 
+Info: Analyzing Slow 1100mV 0C Model
+Info (334003): Started post-fitting delay annotation
+Info (334004): Delay annotation completed successfully
+Info (332123): Deriving Clock Uncertainty. Please refer to report_sdc in the Timing Analyzer to see clock uncertainties.
+Info (332146): Worst-case setup slack is 0.740
+    Info (332119):     Slack       End Point TNS Clock 
+    Info (332119): ========= =================== =====================
+    Info (332119):     0.740               0.000 clk 
+Info (332146): Worst-case hold slack is 0.048
+    Info (332119):     Slack       End Point TNS Clock 
+    Info (332119): ========= =================== =====================
+    Info (332119):     0.048               0.000 clk 
+Info (332146): Worst-case recovery slack is 1.880
+    Info (332119):     Slack       End Point TNS Clock 
+    Info (332119): ========= =================== =====================
+    Info (332119):     1.880               0.000 clk 
+Info (332146): Worst-case removal slack is 0.526
+    Info (332119):     Slack       End Point TNS Clock 
+    Info (332119): ========= =================== =====================
+    Info (332119):     0.526               0.000 clk 
+Info (332146): Worst-case minimum pulse width slack is 1.775
+    Info (332119):     Slack       End Point TNS Clock 
+    Info (332119): ========= =================== =====================
+    Info (332119):     1.775               0.000 clk 
+Info (332114): Report Metastability: Found 496 synchronizer chains.
+    Info (332114): The design MTBF is not calculated because there are no specified synchronizers in the design.
+    Info (332114): Number of Synchronizer Chains Found: 496
+    Info (332114): Shortest Synchronizer Chain: 2 Registers
+    Info (332114): Fraction of Chains for which MTBFs Could Not be Calculated: 1.000
+    Info (332114): Worst Case Available Settling Time: 2.815 ns
+    Info (332114): 
+Info: Analyzing Fast 1100mV 85C Model
+Info (334003): Started post-fitting delay annotation
+Info (334004): Delay annotation completed successfully
+Info (332123): Deriving Clock Uncertainty. Please refer to report_sdc in the Timing Analyzer to see clock uncertainties.
+Info (332146): Worst-case setup slack is 2.363
+    Info (332119):     Slack       End Point TNS Clock 
+    Info (332119): ========= =================== =====================
+    Info (332119):     2.363               0.000 clk 
+Info (332146): Worst-case hold slack is 0.160
+    Info (332119):     Slack       End Point TNS Clock 
+    Info (332119): ========= =================== =====================
+    Info (332119):     0.160               0.000 clk 
+Info (332146): Worst-case recovery slack is 2.817
+    Info (332119):     Slack       End Point TNS Clock 
+    Info (332119): ========= =================== =====================
+    Info (332119):     2.817               0.000 clk 
+Info (332146): Worst-case removal slack is 0.305
+    Info (332119):     Slack       End Point TNS Clock 
+    Info (332119): ========= =================== =====================
+    Info (332119):     0.305               0.000 clk 
+Info (332146): Worst-case minimum pulse width slack is 1.902
+    Info (332119):     Slack       End Point TNS Clock 
+    Info (332119): ========= =================== =====================
+    Info (332119):     1.902               0.000 clk 
+Info (332114): Report Metastability: Found 496 synchronizer chains.
+    Info (332114): The design MTBF is not calculated because there are no specified synchronizers in the design.
+    Info (332114): Number of Synchronizer Chains Found: 496
+    Info (332114): Shortest Synchronizer Chain: 2 Registers
+    Info (332114): Fraction of Chains for which MTBFs Could Not be Calculated: 1.000
+    Info (332114): Worst Case Available Settling Time: 3.370 ns
+    Info (332114): 
+Info: Analyzing Fast 1100mV 0C Model
+Info (332123): Deriving Clock Uncertainty. Please refer to report_sdc in the Timing Analyzer to see clock uncertainties.
+Info (332146): Worst-case setup slack is 2.295
+    Info (332119):     Slack       End Point TNS Clock 
+    Info (332119): ========= =================== =====================
+    Info (332119):     2.295               0.000 clk 
+Info (332146): Worst-case hold slack is 0.076
+    Info (332119):     Slack       End Point TNS Clock 
+    Info (332119): ========= =================== =====================
+    Info (332119):     0.076               0.000 clk 
+Info (332146): Worst-case recovery slack is 3.054
+    Info (332119):     Slack       End Point TNS Clock 
+    Info (332119): ========= =================== =====================
+    Info (332119):     3.054               0.000 clk 
+Info (332146): Worst-case removal slack is 0.272
+    Info (332119):     Slack       End Point TNS Clock 
+    Info (332119): ========= =================== =====================
+    Info (332119):     0.272               0.000 clk 
+Info (332146): Worst-case minimum pulse width slack is 1.906
+    Info (332119):     Slack       End Point TNS Clock 
+    Info (332119): ========= =================== =====================
+    Info (332119):     1.906               0.000 clk 
+Info (332114): Report Metastability: Found 496 synchronizer chains.
+    Info (332114): The design MTBF is not calculated because there are no specified synchronizers in the design.
+    Info (332114): Number of Synchronizer Chains Found: 496
+    Info (332114): Shortest Synchronizer Chain: 2 Registers
+    Info (332114): Fraction of Chains for which MTBFs Could Not be Calculated: 1.000
+    Info (332114): Worst Case Available Settling Time: 3.580 ns
+    Info (332114): 
+Info (332102): Design is not fully constrained for setup requirements
+Info (332102): Design is not fully constrained for hold requirements
+Info: Quartus Prime Timing Analyzer was successful. 0 errors, 1 warning
+    Info: Peak virtual memory: 5327 megabytes
+    Info: Processing ended: Fri Dec 18 11:48:53 2026
+    Info: Elapsed time: 00:00:05
+    Info: Total CPU time (on all processors): 00:00:09
+
+
